@@ -1,0 +1,28 @@
+# Source-definition format
+version: 2
+
+# Existing tables that dbt will read.
+sources:
+  # Name we use to refer to this source in SQL.
+  - name: bronze
+    description: "Raw data loaded into PostgreSQL by Airflow."
+
+    # Actual PostgreSQL schema containing these tables.
+    schema: bronze
+
+    # Table names
+    tables:
+      - name: raw_listings
+        description: "Monthly Airbnb listings."
+
+      - name: raw_census_g01
+        description: "Population and demographic counts by LGA."
+
+      - name: raw_census_g02
+        description: "Census medians and averages by LGA."
+
+      - name: raw_lga_code
+        description: "LGA codes and names."
+
+      - name: raw_lga_suburb
+        description: "Suburb-to-LGA mapping."

@@ -1,0 +1,37 @@
+# Basic Configurations
+name: 'airbnb_warehouse'
+version: '1.0.0'
+config-version: 2
+profile: 'default'
+
+# Defining Paths
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+# Folder where dbt writes compiled sql & execution artifacts
+target-path: "target"
+
+# Local project folder removed by dbt clean
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Default settings for models
+models: 
+  airbnb_warehouse:
+    # Cleaned SQL models inside models/silver/
+    silver:
+      +materialized: view
+      +schema: silver
+    # Warehouse SQL models inside models/gold/
+    gold:
+      +materialized: table
+      +schema: gold
+      # Reporting queries inside models/gold/datamarts/
+      datamarts:
+        +materialized: view
+
